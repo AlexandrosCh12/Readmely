@@ -1,0 +1,40 @@
+.floating-repo-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #141414;
+  border: 0.5px solid #2A2A28;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #8B8B85;
+  opacity: 0.55;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.floating-repo-card:hover {
+  opacity: 0.95;
+}
+
+@keyframes drift {
+  0%   { transform: translateY(10px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-repo-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .floating-repo-card:nth-child(n + 7) {
+    display: none;
+  }
+}
