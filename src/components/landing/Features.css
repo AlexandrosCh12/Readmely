@@ -1,0 +1,39 @@
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.feat-card {
+  background: var(--surface);
+  border: 0.5px solid #2a2a28;
+  border-radius: 12px;
+  padding: 22px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.feat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.feat-card svg {
+  margin-bottom: 14px;
+  display: block;
+}
+
+.feat-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.feat-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #8b8b85;
+  line-height: 1.6;
+}

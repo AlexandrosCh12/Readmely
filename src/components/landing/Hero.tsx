@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { FloatingRepoCard } from './FloatingRepoCard';
-import { ReadmelyIcon } from './ReadmelyIcon';
-import './InputScreen.css';
+import { FloatingRepoCard } from '../FloatingRepoCard';
+import { ReadmelyIcon } from '../ReadmelyIcon';
+import { useMagnetic } from '../../hooks/useMagnetic';
+import { TerminalDemo } from './TerminalDemo';
+import './Hero.css';
 
 const TEAL = '#1D9E75';
 const AMBER = '#EF9F27';
@@ -20,14 +22,15 @@ const FLOATING_REPOS = [
   { owner: 'sveltejs', repo: 'svelte', grade: 'A-', gradeColor: TEAL, top: '48%', left: '3%', duration: '26s', delay: '-16s' },
 ];
 
-type InputScreenProps = {
+type HeroProps = {
   error: string | null;
   initialUrl?: string;
   onSubmit: (url: string) => void;
 };
 
-export function InputScreen({ error, initialUrl = '', onSubmit }: InputScreenProps) {
+export function Hero({ error, initialUrl = '', onSubmit }: HeroProps) {
   const [url, setUrl] = useState(initialUrl);
+  const magnetic = useMagnetic<HTMLButtonElement>();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -40,8 +43,8 @@ export function InputScreen({ error, initialUrl = '', onSubmit }: InputScreenPro
   };
 
   return (
-    <div className="input-screen">
-      <div className="input-screen__floaters">
+    <section className="hero" id="hero">
+      <div className="hero__floaters">
         {FLOATING_REPOS.map((card) => (
           <FloatingRepoCard
             key={`${card.owner}/${card.repo}`}
@@ -51,22 +54,22 @@ export function InputScreen({ error, initialUrl = '', onSubmit }: InputScreenPro
         ))}
       </div>
 
-      <div className="input-screen__center">
-        <div className="input-screen__content">
-          <div className="input-screen__brand">
+      <div className="hero__center">
+        <div className="hero__content">
+          <div className="hero__brand">
             <ReadmelyIcon size={36} />
-            <span className="input-screen__wordmark">Readmely</span>
+            <span className="hero__wordmark">Readmely</span>
           </div>
 
-          <h1 className="input-screen__title">How good is your README?</h1>
-          <p className="input-screen__sub">
+          <h1 className="hero__title">How good is your README?</h1>
+          <p className="hero__sub">
             Paste a GitHub repo URL and get a detailed score with specific suggestions.
           </p>
 
-          <form className="input-screen__form" onSubmit={handleSubmit}>
+          <form className="hero__form" onSubmit={handleSubmit}>
             <input
               type="text"
-              className="input-screen__input"
+              className="hero__input"
               placeholder="github.com/owner/repo"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
@@ -76,13 +79,19 @@ export function InputScreen({ error, initialUrl = '', onSubmit }: InputScreenPro
               autoComplete="off"
               spellCheck={false}
             />
-            <button type="submit" className="input-screen__submit">
+            <button
+              type="submit"
+              className="hero__submit"
+              ref={magnetic.ref}
+              onMouseMove={magnetic.onMouseMove}
+              onMouseLeave={magnetic.onMouseLeave}
+            >
               Grade it
             </button>
           </form>
 
           {error ? (
-            <p id="input-error" className="input-screen__error" role="alert">
+            <p id="input-error" className="hero__error" role="alert">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <path
@@ -95,8 +104,10 @@ export function InputScreen({ error, initialUrl = '', onSubmit }: InputScreenPro
               <span>{error}</span>
             </p>
           ) : null}
+
+          <TerminalDemo />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

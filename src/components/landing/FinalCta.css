@@ -1,0 +1,39 @@
+.final-cta {
+  text-align: center;
+}
+
+.final-cta__sub {
+  margin: 10px 0 0;
+  color: #8b8b85;
+  font-size: 15px;
+}
+
+.final-cta a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.final-cta__btn-wrap {
+  margin-top: 26px;
+}
+
+.final-cta__btn {
+  background: transparent;
+  color: var(--text);
+  border: 0.5px solid #2a2a28;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.final-cta__btn:hover {
+  border-color: var(--accent);
+}
+
+.final-cta__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

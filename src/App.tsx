@@ -1,5 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
-import { InputScreen } from './components/InputScreen';
+import { PageSpotlight } from './components/PageSpotlight';
+import { FinalCta } from './components/landing/FinalCta';
+import { Features } from './components/landing/Features';
+import { Hero } from './components/landing/Hero';
+import { HowItWorks } from './components/landing/HowItWorks';
+import { SampleResults } from './components/landing/SampleResults';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ResultsScreen } from './components/ResultsScreen';
 import { fetchReadme, parseGitHubUrl } from './lib/github';
@@ -8,6 +13,7 @@ import { scoreReadme } from './lib/scoring';
 import type { AppState, ScoreResult } from './types';
 import { GitHubError } from './types';
 import './App.css';
+import './components/landing/landing.css';
 
 const INVALID_URL = "That doesn't look like a GitHub repo URL.";
 
@@ -66,7 +72,15 @@ export default function App() {
   return (
     <div className="app">
       {state === 'idle' && (
-        <InputScreen error={error} initialUrl={url} onSubmit={grade} />
+        <>
+          <PageSpotlight />
+          <Hero error={error} initialUrl={url} onSubmit={grade} />
+          <Features />
+          <HowItWorks />
+          <SampleResults />
+          <FinalCta />
+          <footer className="landing-footer">readmely.dev</footer>
+        </>
       )}
       {state === 'loading' && <LoadingScreen />}
       {state === 'results' && score && (
